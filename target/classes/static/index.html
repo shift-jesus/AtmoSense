@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtmoSense - Simulación de Calidad del Aire en Mamonal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+<div class="grid-background"></div>
+
+<main class="dashboard">
+    <header class="dashboard-header">
+        <h1>AtmoSense</h1>
+        <p>Simulación de dispersión atmosférica - Corredor industrial de Mamonal, Cartagena</p>
+    </header>
+
+    <section class="controls-section glass-card">
+        <h2>Parámetros de simulación</h2>
+        <div class="controls-grid">
+            <div class="control-item">
+                <label for="param-x">Coordenada X (km, este-oeste)</label>
+                <input type="range" id="param-x" min="-10" max="10" value="2" step="0.1">
+                <input type="number" id="num-x" value="2" step="0.1">
+            </div>
+            <div class="control-item">
+                <label for="param-y">Coordenada Y (km, norte-sur)</label>
+                <input type="range" id="param-y" min="-10" max="10" value="1.5" step="0.1">
+                <input type="number" id="num-y" value="1.5" step="0.1">
+            </div>
+            <div class="control-item">
+                <label for="param-z">Altura Z (m sobre el suelo)</label>
+                <input type="range" id="param-z" min="0" max="5" value="0.5" step="0.1">
+                <input type="number" id="num-z" value="0.5" step="0.1">
+            </div>
+        </div>
+        <p class="fixed-params">Parámetros fijos: A = 100, k = 0.1, m = 0.1</p>
+        <button id="run-simulation-btn" class="cta-button">Ejecutar simulación</button>
+    </section>
+
+    <section class="results-section">
+        <div class="results-grid">
+            <div class="result-card glass-card">
+                <h3>Concentración (C)</h3>
+                <p id="concentration-val">--</p>
+                <small>Valor en µg/m³</small>
+            </div>
+            <div class="result-card glass-card">
+                <h3>Gradiente ∇C</h3>
+                <p id="gradient-vector">--</p>
+                <p id="gradient-magnitude" style="font-size: 1.2rem; margin-top: 0.5rem;">|∇C| = --</p>
+                <small>Vector (∂C/∂x, ∂C/∂y, ∂C/∂z) y su magnitud</small>
+            </div>
+            <div class="result-card glass-card">
+                <h3>Interpretación</h3>
+                <p id="interpretation-val">--</p>
+                <small>Basado en nivel de concentración</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="visualization-section glass-card">
+        <h2>Mapa de concentración - Zona industrial de Mamonal</h2>
+        <div id="plot-2d"></div>
+        <div class="formula-display">
+            <p>Modelo de pluma gaussiana: \( C(x, y, z) = A \cdot e^{-k(x^2 + y^2)} \cdot e^{-m z^2} \)</p>
+            <p><strong>Escala de peligrosidad:</strong> <span style="color:#ff0000;">Rojo</span> = Muy peligroso (>80 µg/m³) | <span style="color:#ffff00;">Amarillo</span> = Peligroso (40-80) | <span style="color:#00ff00;">Verde</span> = Moderado (10-40) | <span style="color:#0000ff;">Azul</span> = Bajo (<10)</p>
+            <p style="font-size:0.9rem;">Fondo: Mapa del corredor industrial de Mamonal</p>
+        </div>
+    </section>
+
+    <section class="history-section glass-card">
+        <div class="history-header">
+            <h2>Historial de simulaciones</h2>
+            <button id="toggle-history-btn">Mostrar/Ocultar</button>
+        </div>
+        <div class="history-table-container">
+            <table id="history-table">
+                <thead>
+                <tr>
+                    <th>Fecha y hora</th>
+                    <th>Parámetros (x, y, z)</th>
+                    <th>Concentración (µg/m³)</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
